@@ -27,14 +27,6 @@ public class Account {
         this.accountNumber = accountNumber;
     }
 
-    public String getAccountName() {
-        return accountName;
-    }
-
-    public void setAccountName(String accountName) {
-        this.accountName = accountName;
-    }
-
     public BigDecimal getBalance() {
         return balance;
     }
@@ -46,8 +38,17 @@ public class Account {
     @Column(nullable = false,unique = true)
     private String accountNumber;
 
+
+    public String getHolderName() {
+        return holderName;
+    }
+
+    public void setHolderName(String holderName) {
+        this.holderName = holderName;
+    }
+
     @Column(nullable = false)
-    private String accountName;
+    private String holderName;
 
     @Column(nullable = false,precision = 15,scale=2)
     private BigDecimal balance;
