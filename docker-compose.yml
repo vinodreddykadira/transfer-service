@@ -1,0 +1,30 @@
+services:
+  mysql-db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: transferdb
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  transfer:
+    image: transfer-service:1.0                                  # blank 1: your image name and tag
+    ports:
+      - "8080:8080"                               # blank 2: host port : container port
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/transferdb    # blank 3: the DB service name
+      SPRING_DATASOURCE_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+    external: true
