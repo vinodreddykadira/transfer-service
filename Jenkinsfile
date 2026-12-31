@@ -1,6 +1,13 @@
 pipeline {
     agent any
     stages {
+            stage('Debug') {
+                steps {
+                    sh 'git log -1 --oneline'
+                    sh 'grep -n "Disabled" src/test/java/com/vinod/transferservice/TransferserviceApplicationTests.java || echo "Disabled NOT found"'
+                    sh 'ls src/test/java/com/vinod/transferservice'
+                }
+            }
         stage('Build and test') {
             steps {
                 sh 'chmod +x mvnw'
